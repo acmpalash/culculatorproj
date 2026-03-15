@@ -1,0 +1,79 @@
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#070707;
+}
+#calculator{
+    width:90%;
+    max-width:300px;
+    height: 500px;
+    background-color: #2c2929;
+    border-radius: 20px;
+    box-shadow: 3px 4px 5px 5px rgba(243, 233, 233, 0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-around;
+    padding: 20px;
+}
+#buttons{
+    top: 0;
+    display: grid;       
+    grid-template-columns: repeat(4, 1fr);
+    box-shadow: 5px 5px 5px rgba(148, 146, 146, 0.1);
+    gap: 10px;
+    
+}
+#display{
+    width: 90%;
+    height: 50px;
+    font-size: 40px;
+    resize: none;
+    text-align: right;
+    overflow-wrap: break-word;
+    word-break: break-word;
+    white-space: pre-wrap;    
+    padding-bottom: 0;
+    padding: 10px;
+    border-radius: 10px;
+    box-shadow: 3px -3px -2px rgba(165, 161, 161, 0.5);
+    background-color: #c9c4c4;
+}
+#buttons button{
+    width: 100%;
+    height: 60px;
+    font-size: 20px;
+    border-radius: 5px;
+    border: none;
+    background-color: #929013;
+    cursor: pointer;
+    padding: 10px;
+   
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+ 
+}   
+#buttons button:hover{
+    background: radial-gradient(circle at 30% 50%, #f7aaaa, #ff0000 60%, #990000 100%)
+    
+        
+    }
+#buttons button:active {  
+  transform: translateY(1px) scale(0.95);
+  box-shadow: 0 1px 0 #1a1a1a;
+   box-shadow: 2px 2px 2px #dd6767;
+}
+
+#result{
+    
+    width: 85%;
+    height: 50px;
+    font-size: 40px;
+    font-weight: bold;
+    text-align: center;
+    text-wrap: initial;
+    border-radius: 10px;
+      
+}

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <link rel="stylesheet" href="calculator.css">
+    <title>AcmCalculator</title>
+</head>
+
+<body>
+    <div id="calculator">
+        <textarea id="display" placeholder="0" inputmode="decimal"></textarea>
+        <input type="text" id="result" readonly>
+        <div class="buttons-container">
+            <div id="buttons">
+                <button onclick="appendToDisplay('C')">C</button>
+                <button onclick="appendToDisplay('%')">%</button>
+                <button onclick="appendToDisplay('Back')">Back</button>
+                <button onclick="appendToDisplay('/')">/</button>
+                <button onclick="appendToDisplay('7')">7</button>
+                <button onclick="appendToDisplay('8')">8</button>
+                <button onclick="appendToDisplay('9')">9</button>
+                <button onclick="appendToDisplay('*')">*</button>
+                <button onclick="appendToDisplay('4')">4</button>
+                <button onclick="appendToDisplay('5')">5</button>
+                <button onclick="appendToDisplay('6')">6</button>
+                <button onclick="appendToDisplay('-')">-</button>
+                <button onclick="appendToDisplay('1')">1</button>
+                <button onclick="appendToDisplay('2')">2</button>
+                <button onclick="appendToDisplay('3')">3</button>
+                <button onclick="appendToDisplay('+')">+</button>
+                <button onclick="appendToDisplay('0')">0</button>
+                <button onclick="appendToDisplay('00')">00</button>
+                <button onclick="appendToDisplay('.')">.</button>
+                <button onclick="calculate()">=</button>
+            </div>
+
+        </div>
+    </div>
+</body>
+<script>
+    let appendToDisplay = (value) => {
+        let display = document.querySelector('#display');
+        let result = document.querySelector('#result');
+
+        if (value === 'C') {
+            display.value = '';
+            result.value = '';
+            return;
+        }
+
+        if (value === 'Back') {
+            let start = display.selectionStart;
+            let end = display.selectionEnd;
+
+            if (start === end && start > 0) {
+                // delete one character before cursor
+                display.value =
+                    display.value.slice(0, start - 1) +
+                    display.value.slice(end);
+
+                display.selectionStart = display.selectionEnd = start - 1;
+            } else {
+                // delete selected text
+                display.value =
+                    display.value.slice(0, start) +
+                    display.value.slice(end);
+
+                display.selectionStart = display.selectionEnd = start;
+            }
+
+            adjustFont();
+            autoCalculate();
+            return;
+        }
+
+        if (display.value === '' && ['+', '-', '*', '/', '%', '.'].includes(value)) {
+            return;
+        }
+
+        let start = display.selectionStart;
+        let end = display.selectionEnd;
+
+        display.value =
+            display.value.slice(0, start) +
+            value +
+            display.value.slice(end);
+
+        display.selectionStart = display.selectionEnd = start + value.length;
+
+        adjustFont();
+        autoCalculate();
+        display.scrollTop = display.scrollHeight;
+    };
+
+    document.querySelector('#display').addEventListener("input", () => {
+        adjustFont();
+        autoCalculate();
+    });
+
+    let autoCalculate = () => {
+        let display = document.querySelector('#display');
+        let result = document.querySelector('#result');
+        let exp = display.value;
+
+        // if empty
+        if (exp === "") {
+            result.value = "";
+            return;
+        }
+
+        try {
+            let calc = eval(exp);
+
+            if (!isNaN(calc)) {
+                result.value = calc;   // always keep showing result
+            }
+        } catch {
+            // keep previous result until expression becomes valid
+        }
+    };
+    function adjustFont() {
+        let display = document.querySelector('#display');
+        let len = display.value.length;
+
+        if (len <= 10) {
+            display.style.fontSize = "40px";
+        }
+        else if (len <= 15) {
+            display.style.fontSize = "30px";
+        }
+        else if (len <= 25) {
+            display.style.fontSize = "18px";
+        }
+        else {
+            display.style.fontSize = "14px";
+        }
+
+    }
+    let calculate = () => {
+        let display = document.querySelector('#display');
+        let result = document.querySelector('#result');
+
+        if (result.value !== '') {
+            display.value = result.value;
+        }
+    };
+</script>
+</html>
